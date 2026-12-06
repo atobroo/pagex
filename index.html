@@ -1,529 +1,956 @@
 <!doctype html>
-<html lang="ru" data-active-lang="ru">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PageX — Сканы книг и документов на iPhone и Mac</title>
-  <meta name="description" content="Снимите страницу телефоном — PageX уберёт тени, желтизну и пальцы, выпрямит лист и распознает текст на 100+ языках, включая казахский. На iPhone и Mac.">
+  <title>PageX — Clean book scans on Mac &amp; iPhone</title>
+  <meta name="description" content="PageX cleans hundreds of book pages in minutes — straightens, whitens and sharpens text while keeping photos, stamps and signatures untouched. On Mac and iPhone, completely offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PageX — Сканы книг как с планшетного сканера">
-  <meta property="og:description" content="Снимите страницу телефоном — PageX уберёт тени, желтизну и пальцы, выпрямит лист и распознает текст. На iPhone и Mac.">
-  <meta property="og:image" content="img/after.jpg">
+  <meta property="og:title" content="PageX — Clean book scans on Mac &amp; iPhone">
+  <meta property="og:description" content="Book scans that look like a flatbed scanner made them. Works completely offline on Mac and iPhone.">
+  <meta property="og:image" content="img/v2/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PageX — Clean book scans on Mac &amp; iPhone">
+  <meta name="twitter:description" content="Book scans that look like a flatbed scanner made them. Works completely offline on Mac and iPhone.">
+  <meta name="twitter:image" content="img/v2/og.jpg">
+  <meta name="theme-color" content="#111114">
   <link rel="icon" type="image/png" href="img/icon-256.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
 <body data-page="home">
+
+  <!-- 1. Sticky Navigation Header -->
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="index.html">
-        <img class="brand-icon" src="img/icon-256.png" alt="PageX" width="256" height="256" loading="lazy">
+        <img class="brand-icon" src="img/icon-256.png" alt="PageX" width="28" height="28">
         <span>PageX</span>
       </a>
 
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#features" data-i18n="nav_features">Возможности</a></li>
-          <li><a href="#before-after" data-i18n="nav_before_after">До/после</a></li>
-          <li><a href="#iphone" data-i18n="nav_iphone">iPhone</a></li>
-          <li><a href="#mac" data-i18n="nav_mac">Mac</a></li>
-          <li><a href="#pro" data-i18n="nav_pro">Pro</a></li>
-          <li><a href="#privacy" data-i18n="nav_privacy">Приватность</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#tools" data-i18n="nav_tools">Tools</a>
+        <a href="#iphone" data-i18n="nav_iphone">iPhone</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
       </nav>
 
       <div class="nav-actions">
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false">ҚАЗ</button>
-          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">РУС</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
         </div>
 
-        <a class="btn btn--primary btn--sm nav-cta-desktop js-appstore-btn is-disabled" aria-disabled="true">
-          <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1.01 2.97 1.08.08 2.17-.54 2.83-1.34"/>
-          </svg>
-          <span class="js-appstore-label" data-i18n="cta_soon">Скоро в App Store</span>
-        </a>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="#pricing" data-i18n="nav_try_free">Try free</a>
 
-        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="2.5" y1="5.5" x2="15.5" y2="5.5"/>
+            <line x1="2.5" y1="12.5" x2="15.5" y2="12.5"/>
           </svg>
         </button>
       </div>
     </div>
-
-    <div id="mobile-drawer" class="mobile-drawer">
-      <div class="mobile-drawer-links">
-        <a href="#features" data-i18n="nav_features">Возможности</a>
-        <a href="#before-after" data-i18n="nav_before_after">До/после</a>
-        <a href="#iphone" data-i18n="nav_iphone">iPhone</a>
-        <a href="#mac" data-i18n="nav_mac">Mac</a>
-        <a href="#pro" data-i18n="nav_pro">Pro</a>
-        <a href="#privacy" data-i18n="nav_privacy">Приватность</a>
-      </div>
-      <a class="btn btn--primary btn--sm js-appstore-btn is-disabled" aria-disabled="true">
-        <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1.01 2.97 1.08.08 2.17-.54 2.83-1.34"/>
-        </svg>
-        <span class="js-appstore-label" data-i18n="cta_soon">Скоро в App Store</span>
-      </a>
-    </div>
   </header>
 
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#iphone" data-i18n="nav_iphone">iPhone</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="support.html" data-i18n="nav_support">Support</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#pricing" style="width:100%;" data-i18n="nav_try_free">Try free</a>
+  </div>
+
   <main>
-    <!-- 1. Hero -->
+
+    <!-- 2. Hero -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container">
         <div class="hero-copy">
-          <div class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span data-i18n="hero_badge">iPhone · iPad · Mac</span>
-          </div>
-          <h1 data-i18n="hero_title">Сканы книг как с планшетного сканера</h1>
-          <p class="hero-lead" data-i18n="hero_subtitle">Снимите страницу телефоном — PageX уберёт тени, желтизну и пальцы, выпрямит лист и распознает текст. На iPhone и Mac.</p>
-          <p class="hero-pills" data-i18n="hero_pills">Без регистрации · Без рекламы · Всё на устройстве</p>
-          <div class="hero-cta-row">
-            <a class="btn btn--primary js-appstore-btn is-disabled" aria-disabled="true">
-              <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1.01 2.97 1.08.08 2.17-.54 2.83-1.34"/>
-              </svg>
-              <span class="js-appstore-label" data-i18n="cta_soon">Скоро в App Store</span>
+          <h1 class="h1" data-i18n="hero_title">Book scans that look like a flatbed scanner made them.</h1>
+          <p class="lead" data-i18n="hero_subtitle">PageX cleans hundreds of pages in minutes — straightens, whitens and sharpens text, while photos, stamps and signatures stay untouched.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary js-appstore-btn is-disabled" data-live-i18n="cta_try_7days" aria-disabled="true">
+              <span class="js-appstore-label" data-i18n="cta_soon">Coming soon to the App Store</span>
             </a>
+            <a class="btn btn--secondary" href="#pricing" data-i18n="cta_see_pricing">See pricing</a>
           </div>
+
+          <p class="hero-meta" data-i18n="hero_meta">7 days free · Mac · iPhone · Works offline</p>
         </div>
 
-        <div class="hero-visual">
-          <div class="phone-frame phone-frame--hero">
-            <div class="phone-screen">
-              <img src="img/after.jpg" alt="Страница книги после очистки в PageX" data-i18n-alt="hero_img_alt" width="688" height="1102" loading="lazy">
-            </div>
+        <div class="hero-stage">
+          <div class="mac-frame">
+            <picture>
+              <source srcset="img/v2/mac-overview.webp" type="image/webp">
+              <img src="img/v2/mac-overview.jpg" alt="PageX on Mac showing a 616-page book overview ready for export" data-i18n-alt="hero_mac_alt" width="1800" height="1061" fetchpriority="high" decoding="async">
+            </picture>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Before / After -->
-    <section id="before-after" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="ba_eyebrow">Результат за секунду</span>
-          <h2 data-i18n="ba_title">До и после PageX</h2>
-          <p data-i18n="ba_desc">Снято обычным телефоном при комнатном свете. PageX автоматически убирает жёлтый фон, тени и выравнивает контраст текста.</p>
-        </div>
-
-        <div class="ba-mode-wrap">
-          <div class="ba-mode-switch" role="group" aria-label="Comparison view">
-            <button type="button" class="ba-mode-btn" data-ba-mode="pair" aria-pressed="true" data-i18n="ba_mode_side">Рядом</button>
-            <button type="button" class="ba-mode-btn" data-ba-mode="slider" aria-pressed="false" data-i18n="ba_mode_slider">Ползунок</button>
-          </div>
-        </div>
-
-        <div id="ba-pair-view" class="ba-pair">
-          <figure class="ba-card" style="margin:0;">
-            <div class="ba-img-wrap">
-              <img src="img/before.jpg" alt="Страница книги, снятая телефоном: жёлтая бумага и тень" data-i18n-alt="ba_before_alt" width="700" height="1102" loading="lazy">
-            </div>
-            <figcaption class="ba-caption">
-              <span data-i18n="ba_before">Снимок телефоном</span>
-              <span class="ba-tag" data-i18n="ba_before_tag">До</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ba-card" style="margin:0;">
-            <div class="ba-img-wrap">
-              <img src="img/after.jpg" alt="Та же страница после обработки в PageX: чистый белый лист и чёткий текст" data-i18n-alt="ba_after_alt" width="688" height="1102" loading="lazy">
-            </div>
-            <figcaption class="ba-caption">
-              <span data-i18n="ba_after">После PageX</span>
-              <span class="ba-tag ba-tag--after" data-i18n="ba_after_tag">После</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div id="ba-slider-view" class="ba-slider-box is-hidden">
-          <div id="ba-slider-stage" class="ba-slider-stage">
-            <img src="img/before.jpg" alt="Страница книги, снятая телефоном: жёлтая бумага и тень" data-i18n-alt="ba_before_alt" width="700" height="1102" loading="lazy">
-            <img class="ba-slider-after" src="img/after.jpg" alt="Та же страница после обработки в PageX: чистый белый лист и чёткий текст" data-i18n-alt="ba_after_alt" width="688" height="1102" loading="lazy">
-            <div class="ba-slider-divider" aria-hidden="true"></div>
-            <div class="ba-slider-handle" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 3 12 9 6"></polyline>
-                <polyline points="15 6 21 12 15 18"></polyline>
-              </svg>
-            </div>
-            <span class="ba-slider-label ba-slider-label--before" data-i18n="ba_before">Снимок телефоном</span>
-            <span class="ba-slider-label ba-slider-label--after" data-i18n="ba_after">После PageX</span>
-            <input id="ba-range" class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
+          <div class="hero-phone">
+            <picture>
+              <source srcset="img/v2/iphone-studio.webp" type="image/webp">
+              <img src="img/v2/iphone-studio.jpg" alt="PageX Studio on iPhone with offline PDF and scanning tools" data-i18n-alt="hero_phone_alt" width="760" height="1652" fetchpriority="high" decoding="async">
+            </picture>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Features -->
-    <section id="features" class="section">
+    <!-- 3. Facts Strip (Honest factual metrics — no fabricated reviews) -->
+    <section class="facts-section section--alt">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="feat_eyebrow">Возможности</span>
-          <h2 data-i18n="feat_title">Всё для книг, документов и текста</h2>
-          <p data-i18n="feat_desc">Быстрый сканер на iPhone и студия глубокой очистки книг на Mac — без облаков и подписок за каждый шаг.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
-                <path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="f1_title">Очистка сканов</h3>
-            <p data-i18n="f1_desc">Убирает тени, жёлтую бумагу, пальцы в кадре и выпрямляет изгиб строк у корешка книги.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <path d="M12 3a14 14 0 0 1 0 18"></path>
-                <path d="M12 3a14 14 0 0 0 0 18"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="f2_title">Распознавание на 100+ языках</h3>
-            <p data-i18n="f2_desc">Точный OCR с полноценной поддержкой казахского языка (ә, ғ, қ, ң, ө, ұ, ү, һ, і), русского и английского.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 7V5a2 2 0 0 1 2-2h2"></path>
-                <path d="M20 7V5a2 2 0 0 0-2-2h-2"></path>
-                <path d="M4 17v2a2 2 0 0 0 2 2h2"></path>
-                <path d="M20 17v2a2 2 0 0 1-2 2h-2"></path>
-                <line x1="8" y1="9" x2="16" y2="9"></line>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="13" y2="17"></line>
-              </svg>
-            </div>
-            <h3 data-i18n="f3_title">«Текст с фото»</h3>
-            <p data-i18n="f3_desc">Навёл камеру, снял — и сразу готовый редактируемый текст: скопировать, отправить или перевести.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="3" width="16" height="18" rx="3"></rect>
-                <circle cx="12" cy="10" r="3"></circle>
-                <path d="M7.5 18a4.5 4.5 0 0 1 9 0"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="f4_title">Фото на документы</h3>
-            <p data-i18n="f4_desc">3×4, паспорт, визы, Green Card (DV Lottery) с заменой фона и листом для печати 10×15 или A4.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.5.7l1.3 1.6a2 2 0 0 0 1.5.7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="f5_title">Папки и документы</h3>
-            <p data-i18n="f5_desc">Страницы 01, 02, 03 по порядку, цветные папки с иконками, теги, поиск по тексту и защита Face ID.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12"></path>
-                <polyline points="7 8 12 3 17 8"></polyline>
-                <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="f6_title">Гибкий экспорт</h3>
-            <p data-i18n="f6_desc">PDF с текстовым слоем, Word (.docx), TXT, JPG и длинное изображение для удобной отправки в мессенджеры.</p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"></path>
-                <polyline points="9 12 11.2 14.2 15.5 9.8"></polyline>
-              </svg>
-            </div>
-            <h3 data-i18n="f7_title">Без интернета</h3>
-            <p data-i18n="f7_desc">Очистка, распознавание текста и фото на документы работают полностью локально на вашем устройстве.</p>
-          </article>
+        <div class="facts-grid reveal">
+          <div class="fact-tile">
+            <span class="fact-kicker"><span class="fact-dot fact-dot--gold"></span><span data-i18n="fact1_kicker">Scale</span></span>
+            <span class="fact-value" data-i18n="fact1_val">600+ page books</span>
+          </div>
+          <div class="fact-tile">
+            <span class="fact-kicker"><span class="fact-dot fact-dot--success"></span><span data-i18n="fact2_kicker">Privacy</span></span>
+            <span class="fact-value" data-i18n="fact2_val">Works fully offline</span>
+          </div>
+          <div class="fact-tile">
+            <span class="fact-kicker"><span class="fact-dot fact-dot--purple"></span><span data-i18n="fact3_kicker">Access</span></span>
+            <span class="fact-value" data-i18n="fact3_val">Mac + iPhone, one subscription</span>
+          </div>
+          <div class="fact-tile">
+            <span class="fact-kicker"><span class="fact-dot fact-dot--blue"></span><span data-i18n="fact4_kicker">Recognition</span></span>
+            <span class="fact-value" data-i18n="fact4_val">Kazakh · Russian · English OCR</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PageX on iPhone -->
-    <section id="iphone" class="section">
+    <!-- 4. Before / After Interactive Slider -->
+    <section class="section" id="before-after">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="ios_eyebrow">iPhone и iPad</span>
-          <h2 data-i18n="ios_title">PageX на iPhone</h2>
-          <p data-i18n="ios_desc">Понятный интерфейс с инструментами на виду, папками и живым просмотром фильтров.</p>
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="ba_eyebrow">Before &amp; After</p>
+          <h2 class="h2" data-i18n="ba_title">Yellowed paper in. Crisp white pages out.</h2>
+          <p class="lead" data-i18n="ba_desc">Photographed indoors with a phone. PageX removes shadows and paper cast while keeping ink sharp.</p>
         </div>
 
-        <div class="shots-grid">
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <img src="img/shot-home.jpg" alt="Главный экран PageX на iPhone с папками и документами" data-i18n-alt="shot1_alt" width="560" height="1147" loading="lazy">
-              </div>
+        <div class="ba-wrap reveal">
+          <div id="ba-stage" class="ba-stage" style="--pos: 50%;">
+            <div class="ba-layer ba-layer--after">
+              <picture>
+                <source srcset="img/v2/after.webp" type="image/webp">
+                <img src="img/v2/after.jpg" alt="Same book page after PageX cleanup: crisp white paper and sharp text" data-i18n-alt="ba_after_alt" width="700" height="1102" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <figcaption class="shot-meta">
-              <span class="shot-num">01</span>
-              <span class="shot-title" data-i18n="shot1_caption">Главная и папки</span>
-            </figcaption>
-          </figure>
+            <div class="ba-layer ba-layer--before">
+              <picture>
+                <source srcset="img/v2/before.webp" type="image/webp">
+                <img src="img/v2/before.jpg" alt="Book page photographed on a phone with yellow paper and shadow" data-i18n-alt="ba_before_alt" width="700" height="1102" loading="lazy" decoding="async">
+              </picture>
+            </div>
 
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <img src="img/shot-result.jpg" alt="Экран результата сканирования с фильтрами в PageX" data-i18n-alt="shot2_alt" width="560" height="1147" loading="lazy">
-              </div>
-            </div>
-            <figcaption class="shot-meta">
-              <span class="shot-num">02</span>
-              <span class="shot-title" data-i18n="shot2_caption">Очистка и фильтры</span>
-            </figcaption>
-          </figure>
+            <span class="ba-pill ba-pill--before" data-i18n="ba_before">Before</span>
+            <span class="ba-pill ba-pill--after" data-i18n="ba_after">After PageX</span>
 
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <img src="img/shot-page.jpg" alt="Просмотр страницы документа в PageX" data-i18n-alt="shot3_alt" width="560" height="1147" loading="lazy">
+            <div class="ba-divider" aria-hidden="true">
+              <div class="ba-knob">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="7 6 3 10 7 14"/>
+                  <polyline points="13 6 17 10 13 14"/>
+                </svg>
               </div>
             </div>
-            <figcaption class="shot-meta">
-              <span class="shot-num">03</span>
-              <span class="shot-title" data-i18n="shot3_caption">Страница документа</span>
-            </figcaption>
-          </figure>
 
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <img src="img/shot-pro.jpg" alt="Экран PageX Pro" data-i18n-alt="shot4_alt" width="560" height="1147" loading="lazy">
-              </div>
-            </div>
-            <figcaption class="shot-meta">
-              <span class="shot-num">04</span>
-              <span class="shot-title" data-i18n="shot4_caption">PageX Pro</span>
-            </figcaption>
-          </figure>
+            <input id="ba-range" class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare scan before and after PageX" data-i18n-aria="ba_aria">
+          </div>
+          <p class="ba-hint" data-i18n="ba_hint">Drag to compare</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. PageX on Mac -->
-    <section id="mac" class="section">
+    <!-- 5. Four Core Features -->
+    <section class="section section--alt" id="features">
       <div class="container">
-        <div class="mac-panel">
-          <div class="section-header" style="margin-bottom:0;">
-            <span class="section-eyebrow" data-i18n="mac_eyebrow">macOS</span>
-            <h2 data-i18n="mac_title">PageX на Mac</h2>
-            <p data-i18n="mac_desc">Нативное приложение для оцифровки больших книг, архивов и сложных PDF-документов.</p>
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="feat_eyebrow">Built for real books</p>
+          <h2 class="h2" data-i18n="feat_title">Four things PageX gets right.</h2>
+        </div>
+
+        <div class="features-stack">
+          <!-- Feature 1: Clean whole books -->
+          <div class="feature-row reveal">
+            <div class="feature-copy">
+              <div class="feature-tag feature-tag--gold" data-i18n="f1_tag">Batch cleanup</div>
+              <h3 class="h3" data-i18n="f1_title">Clean whole books</h3>
+              <p class="feature-desc" data-i18n="f1_desc">Drop a folder of scans or a 600-page PDF — PageX splits spreads, straightens tilted lines, whitens paper and clears specks in one pass.</p>
+            </div>
+            <div class="feature-media">
+              <div class="mac-frame">
+                <picture>
+                  <source srcset="img/v2/mac-processing.webp" type="image/webp">
+                  <img src="img/v2/mac-processing.jpg" alt="PageX on Mac processing a 616-page book across Analysis & Protection and Cleaning & Restoration" data-i18n-alt="f1_alt" width="1680" height="990" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </div>
           </div>
 
-          <div class="mac-shots">
-            <figure class="mac-shot mac-shot-main">
-              <div class="mac-window">
-                <img src="img/mac-workspace.jpg" alt="Рабочая область PageX на Mac: страницы книги и инструменты" data-i18n-alt="macshot1_alt" width="1400" height="824" loading="lazy">
+          <!-- Feature 2: Protects what matters -->
+          <div class="feature-row feature-row--reverse reveal">
+            <div class="feature-copy">
+              <div class="feature-tag feature-tag--purple" data-i18n="f2_tag">Illustration guard</div>
+              <h3 class="h3" data-i18n="f2_title">Protects what matters</h3>
+              <p class="feature-desc" data-i18n="f2_desc">Photographs, archival drawings, stamps and handwritten signatures are detected automatically and shielded from harsh whitening.</p>
+            </div>
+            <div class="feature-media">
+              <div class="mac-frame">
+                <picture>
+                  <source srcset="img/v2/mac-protection.webp" type="image/webp">
+                  <img src="img/v2/mac-protection.jpg" alt="Book map with purple protected pages and recently processed pages carrying protection shields" data-i18n-alt="f2_alt" width="1680" height="990" loading="lazy" decoding="async">
+                </picture>
               </div>
-              <figcaption class="shot-meta">
-                <span class="shot-num">01</span>
-                <span class="shot-title" data-i18n="macshot1_caption">Рабочая область: 600 страниц книги, перекос, обрезка, уровни</span>
-              </figcaption>
-            </figure>
-            <div class="mac-shots-row">
-              <figure class="mac-shot">
-                <div class="mac-window">
-                  <img src="img/mac-processing.jpg" alt="Пакетная обработка книги в PageX на Mac" data-i18n-alt="macshot2_alt" width="1400" height="825" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Feature 3: Check only what needs you -->
+          <div class="feature-row reveal">
+            <div class="feature-copy">
+              <div class="feature-tag feature-tag--warning" data-i18n="f3_tag">Quality control</div>
+              <h3 class="h3" data-i18n="f3_title">Check only what needs you</h3>
+              <p class="feature-desc" data-i18n="f3_desc">Instead of paging through 600 sheets by hand, PageX flags the handful with clipped text, blur or skew for fast one-key review.</p>
+            </div>
+            <div class="feature-media">
+              <div class="mac-frame">
+                <picture>
+                  <source srcset="img/v2/mac-issues.webp" type="image/webp">
+                  <img src="img/v2/mac-issues.jpg" alt="Pages with issues list and Quick Review workflow in PageX on Mac" data-i18n-alt="f3_alt" width="1400" height="1342" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 4: iPhone -> Mac -> back -->
+          <div class="feature-row feature-row--reverse reveal" id="iphone">
+            <div class="feature-copy">
+              <div class="feature-tag feature-tag--success" data-i18n="f4_tag">Seamless handoff</div>
+              <h3 class="h3" data-i18n="f4_title">iPhone → Mac → back</h3>
+              <p class="feature-desc" data-i18n="f4_desc">Capture pages, redact IDs or sign contracts on your iPhone, then send the project straight to Mac for heavy book cleanup.</p>
+            </div>
+            <div class="feature-media">
+              <div class="bridge-stage">
+                <div class="mac-frame">
+                  <picture>
+                    <source srcset="img/v2/mac-from-iphone.webp" type="image/webp">
+                    <img src="img/v2/mac-from-iphone.jpg" alt="PageX on Mac showing documents received in the From iPhone sidebar" data-i18n-alt="f4_mac_alt" width="1500" height="1165" loading="lazy" decoding="async">
+                  </picture>
                 </div>
-                <figcaption class="shot-meta">
-                  <span class="shot-num">02</span>
-                  <span class="shot-title" data-i18n="macshot2_caption">Пакетная обработка книги: PageX сам чистит пятна и тени, а страницы с перекосом, размытием, обрезанным текстом, засветом или пропуском помечает ⚠ — сразу видно, что проверить или переснять</span>
-                </figcaption>
-              </figure>
-              <figure class="mac-shot">
-                <div class="mac-window">
-                  <img src="img/mac-tools.jpg" alt="22 PDF-инструмента в PageX на Mac" data-i18n-alt="macshot3_alt" width="1400" height="825" loading="lazy">
+                <div class="bridge-phone">
+                  <picture>
+                    <source srcset="img/v2/iphone-studio.webp" type="image/webp">
+                    <img src="img/v2/iphone-studio.jpg" alt="PageX Studio screen on iPhone" data-i18n-alt="f4_phone_alt" width="760" height="1652" loading="lazy" decoding="async">
+                  </picture>
                 </div>
-                <figcaption class="shot-meta">
-                  <span class="shot-num">03</span>
-                  <span class="shot-title" data-i18n="macshot3_caption">22 PDF-инструмента: OCR, Word, Excel, сжатие</span>
-                </figcaption>
-              </figure>
+              </div>
             </div>
-          </div>
-
-          <div class="mac-grid">
-            <article class="mac-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 data-i18n="mac1_title">Целые книги за один проход</h3>
-                <p data-i18n="mac1_desc">Пакетная очистка папок со сканами и многостраничных PDF, контроль качества и автовыпрямление строк.</p>
-              </div>
-            </article>
-
-            <article class="mac-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                  <line x1="12" y1="4" x2="12" y2="20"></line>
-                </svg>
-              </div>
-              <div>
-                <h3 data-i18n="mac2_title">Разделение разворотов</h3>
-                <p data-i18n="mac2_desc">Автоматический поиск линии корешка, разделение разворотов на отдельные страницы и сохранение иллюстраций.</p>
-              </div>
-            </article>
-
-            <article class="mac-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="8" y1="13" x2="16" y2="13"></line>
-                  <line x1="8" y1="17" x2="13" y2="17"></line>
-                </svg>
-              </div>
-              <div>
-                <h3 data-i18n="mac3_title">Распознавание и PDF-инструменты</h3>
-                <p data-i18n="mac3_desc">Поиск по тексту, объединение и разделение PDF, сжатие до нужного размера, подпись, сравнение и конвертация.</p>
-              </div>
-            </article>
-
-            <article class="mac-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="13" height="10" rx="2"></rect>
-                  <line x1="6" y1="18" x2="11" y2="18"></line>
-                  <rect x="16" y="7" width="6" height="12" rx="1.5"></rect>
-                </svg>
-              </div>
-              <div>
-                <h3 data-i18n="mac4_title">Связка iPhone → Mac</h3>
-                <p data-i18n="mac4_desc">Отправляйте проект .pagex с исходниками по AirDrop или через iCloud Drive и продолжайте чистку на большом экране.</p>
-              </div>
-            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. PageX Pro -->
-    <section id="pro" class="section">
+    <!-- 6. Tools Wall (Dual-row counter-drifting marquee, pauses on hover) -->
+    <section class="section tools-section" id="tools">
       <div class="container">
-        <div class="pro-card">
-          <span class="section-eyebrow" data-i18n="pro_eyebrow">Прозрачные условия</span>
-          <h2 data-i18n="pro_title">PageX Pro</h2>
-          <p class="pro-lead" data-i18n="pro_lead">7 дней или 50 страниц — бесплатно, без ограничений. Потом — годовая подписка или покупка навсегда.</p>
-          <a class="btn btn--primary js-appstore-btn is-disabled" aria-disabled="true">
-            <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1.01 2.97 1.08.08 2.17-.54 2.83-1.34"/>
-            </svg>
-            <span class="js-appstore-label" data-i18n="cta_soon">Скоро в App Store</span>
-          </a>
-          <p class="pro-note" data-i18n="pro_note">Покупка через App Store. Подписку можно отменить в любой момент в настройках Apple ID.</p>
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="tools_eyebrow">Everything included</p>
+          <h2 class="h2" data-i18n="tools_title">One studio for Mac and iPhone.</h2>
+          <p class="lead" data-i18n="tools_desc">Every document tool you actually reach for — offline, fast, and included in one subscription.</p>
+        </div>
+      </div>
+
+      <div class="marquee-stack">
+        <!-- Row 1: Mac (7 cards, drifts left) -->
+        <div class="marquee-row" aria-label="Mac tools">
+          <div class="marquee-track marquee-track--left">
+            <div class="marquee-group">
+              <!-- 1. Clean books (gold) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--gold">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5l1.6 3.9 3.9 1.6-3.9 1.6L9 13.5l-1.6-3.9L3.5 8l3.9-1.6L9 2.5z"/><circle cx="14" cy="14" r="1.2"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_clean_title">Clean books</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img">
+                  <picture>
+                    <source srcset="img/v2/card-clean.webp" type="image/webp">
+                    <img src="img/v2/card-clean.jpg" alt="" width="640" height="229" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_clean_desc">Straighten, whiten and despeckle hundreds of pages in one pass.</div>
+              </article>
+
+              <!-- 2. Blocker (purple) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--purple">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.2l5.5 2.2v4.3c0 3.4-2.3 5.8-5.5 7.1-3.2-1.3-5.5-3.7-5.5-7.1V4.4L9 2.2z"/><polyline points="6.6 9.1 8.3 10.8 11.6 7.5"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_blocker_title">Blocker</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img">
+                  <picture>
+                    <source srcset="img/v2/card-blocker.webp" type="image/webp">
+                    <img src="img/v2/card-blocker.jpg" alt="" width="640" height="196" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_blocker_desc">Lock photos, stamps and margins so cleanup never touches them.</div>
+              </article>
+
+              <!-- 3. Recognize text OCR (blue) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6V3.8C3 3.3 3.3 3 3.8 3H6M12 3h2.2c.5 0 .8.3.8.8V6M15 12v2.2c0 .5-.3.8-.8.8H12M6 15H3.8c-.5 0-.8-.3-.8-.8V12"/><line x1="6" y1="7" x2="12" y2="7"/><line x1="6" y1="9.5" x2="11" y2="9.5"/><line x1="6" y1="12" x2="9.5" y2="12"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_ocr_title">Recognize text (OCR)</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img">
+                  <picture>
+                    <source srcset="img/v2/card-ocr.webp" type="image/webp">
+                    <img src="img/v2/card-ocr.jpg" alt="" width="640" height="222" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_ocr_desc">Searchable PDFs in Kazakh, Russian, English and more.</div>
+              </article>
+
+              <!-- 4. PDF editor & signature (green) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--green">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5c2.2-2.6 4.1-6.5 5.4-6.5 1.1 0 .2 5.4 1.5 5.4 1 0 2.1-2.5 3.1-2.5.9 0 1 1.6 2 1.6"/><line x1="3" y1="15.5" x2="15" y2="15.5"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_editor_title">PDF editor &amp; signature</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-doc">
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--mid"></div>
+                    <div class="mini-line mini-line--short"></div>
+                    <svg class="mini-sig" viewBox="0 0 110 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 24 C16 6, 26 6, 22 22 C20 28, 36 10, 42 18 C46 23, 55 12, 63 17 C72 22, 86 14, 102 18"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_editor_desc">Reorder pages, protect with a password and place ink signatures.</div>
+              </article>
+
+              <!-- 5. QR Studio (graphite) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><path d="M10.5 10.5h2v2h-2zM13.5 13.5h2v2h-2zM13.5 10.5h2M10.5 14.5h1.5"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_qr_title">QR Studio</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img">
+                  <picture>
+                    <source srcset="img/v2/card-qr.webp" type="image/webp">
+                    <img src="img/v2/card-qr.jpg" alt="" width="560" height="388" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_qr_desc">Create offline QR codes that never expire and drop them into PDFs.</div>
+              </article>
+
+              <!-- 6. PDF -> Word / Excel (blue) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2"/><line x1="2.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="7.5" y1="7.5" x2="7.5" y2="15"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_office_title">PDF → Word / Excel</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img">
+                  <picture>
+                    <source srcset="img/v2/card-office.webp" type="image/webp">
+                    <img src="img/v2/card-office.jpg" alt="" width="640" height="222" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_office_desc">Convert documents to editable .docx, .xlsx and Markdown offline.</div>
+              </article>
+
+              <!-- 7. Batch & hot folder (graphite) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.2c0-.9.7-1.7 1.7-1.7h3.2l1.6 1.8h4.8c.9 0 1.7.7 1.7 1.7v6.3c0 .9-.7 1.7-1.7 1.7H4.2c-.9 0-1.7-.7-1.7-1.7V5.2z"/><path d="M6.5 10.5h5M9.5 8.5l2 2-2 2"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_batch_title">Batch &amp; hot folder</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-flow">
+                    <span class="mini-chip">Inbox/</span>
+                    <span>→</span>
+                    <span class="mini-chip mini-chip--gold">Clean PDF</span>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_batch_desc">Watch a scanner folder and clean incoming books automatically.</div>
+              </article>
+            </div>
+
+            <!-- Seamless clone for infinite marquee (hidden from screen readers & reduced-motion) -->
+            <div class="marquee-group marquee-clone" aria-hidden="true">
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--gold">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5l1.6 3.9 3.9 1.6-3.9 1.6L9 13.5l-1.6-3.9L3.5 8l3.9-1.6L9 2.5z"/><circle cx="14" cy="14" r="1.2"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_clean_title">Clean books</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img"><picture><source srcset="img/v2/card-clean.webp" type="image/webp"><img src="img/v2/card-clean.jpg" alt="" width="640" height="229" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_clean_desc">Straighten, whiten and despeckle hundreds of pages in one pass.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--purple">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.2l5.5 2.2v4.3c0 3.4-2.3 5.8-5.5 7.1-3.2-1.3-5.5-3.7-5.5-7.1V4.4L9 2.2z"/><polyline points="6.6 9.1 8.3 10.8 11.6 7.5"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_blocker_title">Blocker</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img"><picture><source srcset="img/v2/card-blocker.webp" type="image/webp"><img src="img/v2/card-blocker.jpg" alt="" width="640" height="196" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_blocker_desc">Lock photos, stamps and margins so cleanup never touches them.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6V3.8C3 3.3 3.3 3 3.8 3H6M12 3h2.2c.5 0 .8.3.8.8V6M15 12v2.2c0 .5-.3.8-.8.8H12M6 15H3.8c-.5 0-.8-.3-.8-.8V12"/><line x1="6" y1="7" x2="12" y2="7"/><line x1="6" y1="9.5" x2="11" y2="9.5"/><line x1="6" y1="12" x2="9.5" y2="12"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_ocr_title">Recognize text (OCR)</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img"><picture><source srcset="img/v2/card-ocr.webp" type="image/webp"><img src="img/v2/card-ocr.jpg" alt="" width="640" height="222" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_ocr_desc">Searchable PDFs in Kazakh, Russian, English and more.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--green">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5c2.2-2.6 4.1-6.5 5.4-6.5 1.1 0 .2 5.4 1.5 5.4 1 0 2.1-2.5 3.1-2.5.9 0 1 1.6 2 1.6"/><line x1="3" y1="15.5" x2="15" y2="15.5"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_editor_title">PDF editor &amp; signature</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-doc">
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--mid"></div>
+                    <div class="mini-line mini-line--short"></div>
+                    <svg class="mini-sig" viewBox="0 0 110 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 C16 6, 26 6, 22 22 C20 28, 36 10, 42 18 C46 23, 55 12, 63 17 C72 22, 86 14, 102 18"/></svg>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_editor_desc">Reorder pages, protect with a password and place ink signatures.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><path d="M10.5 10.5h2v2h-2zM13.5 13.5h2v2h-2zM13.5 10.5h2M10.5 14.5h1.5"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_qr_title">QR Studio</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img"><picture><source srcset="img/v2/card-qr.webp" type="image/webp"><img src="img/v2/card-qr.jpg" alt="" width="560" height="388" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_qr_desc">Create offline QR codes that never expire and drop them into PDFs.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2"/><line x1="2.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="7.5" y1="7.5" x2="7.5" y2="15"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_office_title">PDF → Word / Excel</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview tool-preview--img"><picture><source srcset="img/v2/card-office.webp" type="image/webp"><img src="img/v2/card-office.jpg" alt="" width="640" height="222" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_office_desc">Convert documents to editable .docx, .xlsx and Markdown offline.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.2c0-.9.7-1.7 1.7-1.7h3.2l1.6 1.8h4.8c.9 0 1.7.7 1.7 1.7v6.3c0 .9-.7 1.7-1.7 1.7H4.2c-.9 0-1.7-.7-1.7-1.7V5.2z"/><path d="M6.5 10.5h5M9.5 8.5l2 2-2 2"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_batch_title">Batch &amp; hot folder</div></div>
+                  <span class="tool-platform">Mac</span>
+                </div>
+                <div class="tool-preview"><div class="mini-flow"><span class="mini-chip">Inbox/</span><span>→</span><span class="mini-chip mini-chip--gold">Clean PDF</span></div></div>
+                <div class="tool-caption" data-i18n="t_batch_desc">Watch a scanner folder and clean incoming books automatically.</div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: iPhone (7 cards, drifts right) -->
+        <div class="marquee-row" aria-label="iPhone tools">
+          <div class="marquee-track marquee-track--right">
+            <div class="marquee-group">
+              <!-- 1. Scan with camera (gold) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--gold">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.2c0-.8.7-1.5 1.5-1.5h1.6L7.2 3h3.6l1.1 1.7h1.6c.8 0 1.5.7 1.5 1.5v6.8c0 .8-.7 1.5-1.5 1.5h-9c-.8 0-1.5-.7-1.5-1.5V6.2z"/><circle cx="9" cy="9.6" r="2.3"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_cam_title">Scan with camera</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-scan-frame">
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--mid"></div>
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--short"></div>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_cam_desc">Auto-edge capture that flattens book curves and removes shadows.</div>
+              </article>
+
+              <!-- 2. Send to Mac (graphite) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="5" height="9.5" rx="1.2"/><rect x="9.5" y="5" width="6" height="6.5" rx="1"/><line x1="8.5" y1="13.5" x2="16.5" y2="13.5"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_send_title">Send to Mac</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-flow">
+                    <span class="mini-chip">iPhone</span>
+                    <span>→</span>
+                    <span class="mini-chip mini-chip--gold">.pagex</span>
+                    <span>→</span>
+                    <span class="mini-chip">Mac</span>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_send_desc">Transfer .pagex projects with originals directly to your Mac.</div>
+              </article>
+
+              <!-- 3. Redact (red) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--red">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9s2.5-4.5 6.5-4.5S15.5 9 15.5 9s-2.5 4.5-6.5 4.5S2.5 9 2.5 9z"/><line x1="3" y1="15" x2="15" y2="3"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_redact_title">Redact</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-doc">
+                    <div class="mini-line mini-line--mid"></div>
+                    <div class="mini-line--redact"></div>
+                    <div class="mini-line mini-line--short"></div>
+                    <div class="mini-line--redact" style="width: 52%;"></div>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_redact_desc">Permanently black out IINs, bank cards and phone numbers in PDFs.</div>
+              </article>
+
+              <!-- 4. Photo translation (blue) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h6M6 3v1.5M4 4.5c0 2.8 1.8 5 4.2 6M8.2 4.5C7.6 7 5.8 9 3.5 10.5"/><path d="M9.8 14.5l2.4-6.5 2.4 6.5M10.6 12.4h3.2"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_trans_title">Photo translation</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview tool-preview--img tool-preview--img-top">
+                  <picture>
+                    <source srcset="img/v2/card-studio.webp" type="image/webp">
+                    <img src="img/v2/card-studio.jpg" alt="" width="560" height="471" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="tool-caption" data-i18n="t_trans_desc">Translate text right over a photographed page without retyping.</div>
+              </article>
+
+              <!-- 5. Card -> Contacts (green) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--green">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="2"/><circle cx="6.5" cy="8.2" r="1.4"/><path d="M4.5 12c.4-1.2 1.2-1.7 2-1.7s1.6.5 2 1.7"/><line x1="10.5" y1="7.8" x2="13.5" y2="7.8"/><line x1="10.5" y1="10.6" x2="13" y2="10.6"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_card_title">Card → Contacts</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-flow">
+                    <span class="mini-chip">Card</span>
+                    <span>→</span>
+                    <span class="mini-chip mini-chip--green">Contacts</span>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_card_desc">Point at a business card and save name, phone and email in a tap.</div>
+              </article>
+
+              <!-- 6. Reader & listen (blue) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5V9a6 6 0 0 1 12 0v1.5"/><rect x="2.5" y="10" width="2.6" height="4.5" rx="1"/><rect x="12.9" y="10" width="2.6" height="4.5" rx="1"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_reader_title">Reader &amp; listen</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-bars" aria-hidden="true">
+                    <span style="height: 14px;"></span>
+                    <span style="height: 28px;"></span>
+                    <span style="height: 40px;"></span>
+                    <span style="height: 22px;"></span>
+                    <span style="height: 34px;"></span>
+                    <span style="height: 44px;"></span>
+                    <span style="height: 24px;"></span>
+                    <span style="height: 32px;"></span>
+                    <span style="height: 16px;"></span>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_reader_desc">Read cleaned books comfortably or listen to recognized text aloud.</div>
+              </article>
+
+              <!-- 7. Photos -> PDF (graphite) -->
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><circle cx="6.5" cy="7.3" r="1.1"/><path d="M3.5 13l3.6-3.4 2.5 2.2 2.2-2.2 2.7 3.4"/></svg>
+                  </span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_p2pdf_title">Photos → PDF</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview">
+                  <div class="mini-flow">
+                    <span class="mini-chip">JPG / HEIC</span>
+                    <span>→</span>
+                    <span class="mini-chip mini-chip--blue">PDF</span>
+                  </div>
+                </div>
+                <div class="tool-caption" data-i18n="t_p2pdf_desc">Combine gallery photos into a clean, compact PDF in seconds.</div>
+              </article>
+            </div>
+
+            <!-- Seamless clone for infinite marquee -->
+            <div class="marquee-group marquee-clone" aria-hidden="true">
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--gold">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.2c0-.8.7-1.5 1.5-1.5h1.6L7.2 3h3.6l1.1 1.7h1.6c.8 0 1.5.7 1.5 1.5v6.8c0 .8-.7 1.5-1.5 1.5h-9c-.8 0-1.5-.7-1.5-1.5V6.2z"/><circle cx="9" cy="9.6" r="2.3"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_cam_title">Scan with camera</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-scan-frame"><div class="mini-line"></div><div class="mini-line mini-line--mid"></div><div class="mini-line"></div><div class="mini-line mini-line--short"></div></div></div>
+                <div class="tool-caption" data-i18n="t_cam_desc">Auto-edge capture that flattens book curves and removes shadows.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="5" height="9.5" rx="1.2"/><rect x="9.5" y="5" width="6" height="6.5" rx="1"/><line x1="8.5" y1="13.5" x2="16.5" y2="13.5"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_send_title">Send to Mac</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-flow"><span class="mini-chip">iPhone</span><span>→</span><span class="mini-chip mini-chip--gold">.pagex</span><span>→</span><span class="mini-chip">Mac</span></div></div>
+                <div class="tool-caption" data-i18n="t_send_desc">Transfer .pagex projects with originals directly to your Mac.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--red">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9s2.5-4.5 6.5-4.5S15.5 9 15.5 9s-2.5 4.5-6.5 4.5S2.5 9 2.5 9z"/><line x1="3" y1="15" x2="15" y2="3"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_redact_title">Redact</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-doc"><div class="mini-line mini-line--mid"></div><div class="mini-line--redact"></div><div class="mini-line mini-line--short"></div><div class="mini-line--redact" style="width: 52%;"></div></div></div>
+                <div class="tool-caption" data-i18n="t_redact_desc">Permanently black out IINs, bank cards and phone numbers in PDFs.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h6M6 3v1.5M4 4.5c0 2.8 1.8 5 4.2 6M8.2 4.5C7.6 7 5.8 9 3.5 10.5"/><path d="M9.8 14.5l2.4-6.5 2.4 6.5M10.6 12.4h3.2"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_trans_title">Photo translation</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview tool-preview--img tool-preview--img-top"><picture><source srcset="img/v2/card-studio.webp" type="image/webp"><img src="img/v2/card-studio.jpg" alt="" width="560" height="471" loading="lazy" decoding="async"></picture></div>
+                <div class="tool-caption" data-i18n="t_trans_desc">Translate text right over a photographed page without retyping.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--green">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="2"/><circle cx="6.5" cy="8.2" r="1.4"/><path d="M4.5 12c.4-1.2 1.2-1.7 2-1.7s1.6.5 2 1.7"/><line x1="10.5" y1="7.8" x2="13.5" y2="7.8"/><line x1="10.5" y1="10.6" x2="13" y2="10.6"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_card_title">Card → Contacts</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-flow"><span class="mini-chip">Card</span><span>→</span><span class="mini-chip mini-chip--green">Contacts</span></div></div>
+                <div class="tool-caption" data-i18n="t_card_desc">Point at a business card and save name, phone and email in a tap.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--blue">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5V9a6 6 0 0 1 12 0v1.5"/><rect x="2.5" y="10" width="2.6" height="4.5" rx="1"/><rect x="12.9" y="10" width="2.6" height="4.5" rx="1"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_reader_title">Reader &amp; listen</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-bars"><span style="height: 14px;"></span><span style="height: 28px;"></span><span style="height: 40px;"></span><span style="height: 22px;"></span><span style="height: 34px;"></span><span style="height: 44px;"></span><span style="height: 24px;"></span><span style="height: 32px;"></span><span style="height: 16px;"></span></div></div>
+                <div class="tool-caption" data-i18n="t_reader_desc">Read cleaned books comfortably or listen to recognized text aloud.</div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card-head tool-card-head--graphite">
+                  <span class="tool-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><circle cx="6.5" cy="7.3" r="1.1"/><path d="M3.5 13l3.6-3.4 2.5 2.2 2.2-2.2 2.7 3.4"/></svg></span>
+                  <div class="tool-title-wrap"><div class="tool-title" data-i18n="t_p2pdf_title">Photos → PDF</div></div>
+                  <span class="tool-platform">iPhone</span>
+                </div>
+                <div class="tool-preview"><div class="mini-flow"><span class="mini-chip">JPG / HEIC</span><span>→</span><span class="mini-chip mini-chip--blue">PDF</span></div></div>
+                <div class="tool-caption" data-i18n="t_p2pdf_desc">Combine gallery photos into a clean, compact PDF in seconds.</div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 7. Privacy -->
-    <section id="privacy" class="section">
+    <section class="section section--alt" id="privacy">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="priv_eyebrow">Приватность</span>
-          <h2 data-i18n="priv_title">Ваши документы принадлежат только вам</h2>
-          <p data-i18n="priv_desc">PageX создан так, чтобы ваши сканы, паспорта и книги никогда не покидали устройство без вашего решения.</p>
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="priv_eyebrow">Privacy by architecture</p>
+          <h2 class="h2" data-i18n="priv_title">Your documents never leave your devices.</h2>
+          <p class="lead" data-i18n="priv_desc">Everything runs locally on your Mac and iPhone — no remote servers, no uploads, no accounts.</p>
         </div>
 
-        <div class="privacy-grid">
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M5 20a7 7 0 0 1 14 0"></path>
-                <line x1="18" y1="6" x2="22" y2="10"></line>
-                <line x1="22" y1="6" x2="18" y2="10"></line>
-              </svg>
-            </div>
-            <h3 data-i18n="priv1_title">Без регистрации</h3>
-            <p data-i18n="priv1_desc">Никаких аккаунтов, паролей и сбора контактов. Открыли приложение — сразу работаете.</p>
-          </article>
+        <div class="privacy-grid reveal">
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="10" rx="2"/><line x1="7" y1="17" x2="13" y2="17"/><line x1="10" y1="14" x2="10" y2="17"/></svg>
+            </span>
+            <h3 data-i18n="priv1_title">100% on-device</h3>
+            <p data-i18n="priv1_desc">Cleanup, illustration protection, OCR and PDF conversion execute purely on your Mac and iPhone.</p>
+          </div>
 
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="3"></rect>
-                <line x1="11" y1="18" x2="13" y2="18"></line>
-              </svg>
-            </div>
-            <h3 data-i18n="priv2_title">Всё на устройстве</h3>
-            <p data-i18n="priv2_desc">Очистка изображений, OCR и фото на документы выполняются локально процессором вашего устройства.</p>
-          </article>
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15h8.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 5.4 6.5 3.8 3.8 0 0 0 6 15z"/></svg>
+            </span>
+            <h3 data-i18n="priv2_title">Only your iCloud</h3>
+            <p data-i18n="priv2_desc">Optional project sync uses your personal iCloud Drive — we never see or store your files.</p>
+          </div>
 
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a21.8 21.8 0 0 1 5.06-5.94"></path>
-                <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-3.17 4.49"></path>
-                <line x1="2" y1="2" x2="22" y2="22"></line>
-              </svg>
-            </div>
-            <h3 data-i18n="priv3_title">Без рекламы и слежки</h3>
-            <p data-i18n="priv3_desc">Нет рекламных баннеров, сторонних трекеров и скрытой телеметрии.</p>
-          </article>
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+            </span>
+            <h3 data-i18n="priv3_title">Zero accounts or trackers</h3>
+            <p data-i18n="priv3_desc">No sign-up wall, no analytics SDKs, no ads. Open PageX and start working immediately.</p>
+          </div>
         </div>
 
-        <div class="privacy-footer-link">
-          <a href="privacy.html" data-i18n="priv_link">Читать Политику конфиденциальности →</a>
+        <a class="text-link reveal" href="privacy.html" data-i18n="priv_link">Read Privacy Policy →</a>
+      </div>
+    </section>
+
+    <!-- 8. Built For -->
+    <section class="section" id="for-whom">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="aud_eyebrow">Who uses PageX</p>
+          <h2 class="h2" data-i18n="aud_title">Made for people who work with real paper.</h2>
+        </div>
+
+        <div class="audience-grid reveal">
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h4.5a2 2 0 0 1 2 2V16a1.5 1.5 0 0 0-1.5-1.5H4V4.5z"/><path d="M16 4.5h-4.5a2 2 0 0 0-2 2V16a1.5 1.5 0 0 1 1.5-1.5H16V4.5z"/></svg>
+            </span>
+            <h3 data-i18n="aud1_title">Libraries &amp; archives</h3>
+            <p data-i18n="aud1_desc">Digitize rare editions and regional press at scale without losing illustrations.</p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8l7.5-3.5L17.5 8 10 11.5 2.5 8z"/><path d="M5.5 9.8v4c0 1 2 2.2 4.5 2.2s4.5-1.2 4.5-2.2v-4"/></svg>
+            </span>
+            <h3 data-i18n="aud2_title">Students &amp; researchers</h3>
+            <p data-i18n="aud2_desc">Turn library chapters into crisp, searchable PDFs you can quote and highlight.</p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="14" rx="2"/><line x1="7" y1="7" x2="13" y2="7"/><line x1="7" y1="10.5" x2="13" y2="10.5"/><line x1="7" y1="14" x2="10.5" y2="14"/></svg>
+            </span>
+            <h3 data-i18n="aud3_title">Lawyers &amp; offices</h3>
+            <p data-i18n="aud3_desc">Clean contracts, redact personal numbers, sign and export confidential files offline.</p>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5s-6-3.8-6-8.3A3.5 3.5 0 0 1 10 5.8a3.5 3.5 0 0 1 6 2.4c0 4.5-6 8.3-6 8.3z"/></svg>
+            </span>
+            <h3 data-i18n="aud4_title">Families digitizing old books</h3>
+            <p data-i18n="aud4_desc">Preserve heirloom albums, diaries and out-of-print family books with care.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. Final CTA -->
-    <section class="final-cta">
+    <!-- 9. Author Story -->
+    <section class="section section--alt">
       <div class="container">
-        <div class="cta-box">
-          <h2 data-i18n="final_title">Оцифруйте свою библиотеку</h2>
-          <p data-i18n="final_desc">Сканируйте книги, документы и текст на iPhone и Mac — чисто, быстро и приватно.</p>
-          <a class="btn btn--cta-white js-appstore-btn is-disabled" aria-disabled="true">
-            <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1.01 2.97 1.08.08 2.17-.54 2.83-1.34"/>
-            </svg>
-            <span class="js-appstore-label" data-i18n="cta_soon">Скоро в App Store</span>
-          </a>
+        <div class="story-card reveal">
+          <p class="eyebrow" data-i18n="story_eyebrow">Why PageX exists</p>
+          <p class="story-quote" data-i18n="story_quote">“Built in Kazakhstan by a developer who used to digitize old books by hand.”</p>
+          <p class="story-body" data-i18n="story_body">Every tool in PageX grew out of real shelves — 600-page volumes with yellowed paper, fragile photographs, tight deadlines and zero patience for bloated cloud apps.</p>
+          <div class="story-author">
+            <picture class="story-avatar"><source srcset="img/v2/avatar.webp" type="image/webp"><img src="img/v2/avatar.jpg" alt="Aidos Marat" width="48" height="48" loading="lazy"></picture>
+            <div>
+              <div class="story-name" data-i18n="story_name">Aidos Marat</div>
+              <div class="story-role" data-i18n="story_role">Creator of PageX · Independent developer</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- 10. Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="price_eyebrow">Simple pricing</p>
+          <h2 class="h2" data-i18n="price_title">One subscription for Mac and iPhone.</h2>
+          <p class="lead" data-i18n="price_desc">Start with 7 days free. Full access on every Apple device signed in with your Apple ID.</p>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <!-- Monthly -->
+          <div class="price-card">
+            <div class="price-top">
+              <span class="price-name" data-i18n="price_month_name">Monthly</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-num">$9.99</span>
+              <span class="price-period" data-i18n="price_month_period">/ month</span>
+            </div>
+            <div class="price-trial" data-i18n="price_trial">7 days free</div>
+            <ul class="price-list">
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f1">Mac and iPhone included</span>
+              </li>
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f2">Unlimited books and pages</span>
+              </li>
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f3">Offline OCR &amp; all PDF tools</span>
+              </li>
+            </ul>
+            <a class="btn btn--secondary js-appstore-btn is-disabled" data-live-i18n="cta_try_7days" aria-disabled="true">
+              <span class="js-appstore-label" data-i18n="cta_soon">Coming soon to the App Store</span>
+            </a>
+          </div>
+
+          <!-- Annual -->
+          <div class="price-card price-card--featured">
+            <div class="price-top">
+              <span class="price-name" data-i18n="price_year_name">Annual</span>
+              <span class="price-badge" data-i18n="price_save">Save 50%</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-num">$59.99</span>
+              <span class="price-period" data-i18n="price_year_period">/ year</span>
+            </div>
+            <div class="price-trial" data-i18n="price_trial">7 days free</div>
+            <ul class="price-list">
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f1">Mac and iPhone included</span>
+              </li>
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f2">Unlimited books and pages</span>
+              </li>
+              <li>
+                <svg class="price-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 5"/></svg>
+                <span data-i18n="price_f3">Offline OCR &amp; all PDF tools</span>
+              </li>
+            </ul>
+            <a class="btn btn--primary js-appstore-btn is-disabled" data-live-i18n="cta_try_7days" aria-disabled="true">
+              <span class="js-appstore-label" data-i18n="cta_soon">Coming soon to the App Store</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="pricing-footnote reveal" data-i18n="price_note">Cancel anytime in App Store settings. Prices in USD; local prices in your App Store.</p>
+      </div>
+    </section>
+
+    <!-- 11. Final CTA -->
+    <section class="section final-cta section--alt">
+      <div class="container">
+        <div class="final-cta-inner reveal">
+          <h2 class="h2" data-i18n="final_title">Try PageX free for 7 days.</h2>
+          <p class="lead" data-i18n="final_desc">Clean whole books on Mac and scan on iPhone — privately, offline, without friction.</p>
+          <div class="final-cta-actions">
+            <a class="btn btn--primary js-appstore-btn is-disabled" data-live-i18n="cta_download" aria-disabled="true">
+              <span class="js-appstore-label" data-i18n="cta_soon">Coming soon to the App Store</span>
+            </a>
+            <span class="hero-meta" data-i18n="hero_meta">7 days free · Mac · iPhone · Works offline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- 9. Footer -->
+  <!-- 12. Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© 2026 Aidos Marat · PageX</div>
-      <div class="footer-links">
-        <a href="privacy.html" data-i18n="footer_privacy">Политика конфиденциальности</a>
-        <a href="terms.html" data-i18n="footer_terms">Условия использования</a>
-        <a href="support.html" data-i18n="footer_support">Поддержка</a>
-        <a href="https://instagram.com/atobroo" target="_blank" rel="noopener">Instagram @atobroo</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img class="brand-icon" src="img/icon-256.png" alt="PageX" width="28" height="28" loading="lazy">
+            <span>PageX</span>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footer_tagline">Clean book scans and offline PDF tools for Mac and iPhone.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_product">Product</h4>
+          <ul>
+            <li><a href="#features" data-i18n="nav_features">Features</a></li>
+            <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+            <li><a href="#iphone" data-i18n="nav_iphone">iPhone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_support">Support</h4>
+          <ul>
+            <li><a href="support.html" data-i18n="footer_help">Help &amp; FAQ</a></li>
+            <li><a class="js-mailto-support" href="mailto:pagex.support@icloud.com?subject=PageX%20%E2%80%94%20Support" data-i18n="footer_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_legal">Legal</h4>
+          <ul>
+            <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer_terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Aidos Marat</div>
+        <div>
+          <a href="https://instagram.com/atobroo" target="_blank" rel="noopener">Instagram @atobroo</a>
+        </div>
       </div>
     </div>
   </footer>
+
 </body>
 </html>
