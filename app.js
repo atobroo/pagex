@@ -4,7 +4,7 @@
   "use strict";
 
   // Insert your App Store URL here when published — every App Store button updates automatically:
-  const APP_STORE_URL = "";
+  const APP_STORE_URL = "https://apps.apple.com/app/id6843955875";
 
   const SUPPORTED_LANGS = ["en", "ru"];
   const RU_REGIONS = ["ru", "kk", "ky", "uz", "be"];
@@ -94,7 +94,7 @@
       t_blocker_desc: "Lock photos, stamps and margins so cleanup never touches them.",
       t_ocr_title: "Recognize text (OCR)",
       t_ocr_desc: "Searchable PDFs in Kazakh, Russian, English and more.",
-      t_editor_title: "PDF editor & signature",
+      t_editor_title: "Editor & signature",
       t_editor_desc: "Reorder pages, protect with a password and place ink signatures.",
       t_qr_title: "QR Studio",
       t_qr_desc: "Create offline QR codes that never expire and drop them into PDFs.",
@@ -258,7 +258,7 @@
       t_blocker_desc: "Защищает фото, печати и поля, чтобы чистка их не затрагивала.",
       t_ocr_title: "Распознать текст (OCR)",
       t_ocr_desc: "PDF с поиском по тексту на казахском, русском, английском и других языках.",
-      t_editor_title: "PDF-редактор и подпись",
+      t_editor_title: "Редактор и подпись",
       t_editor_desc: "Порядок страниц, защита паролем и аккуратная живая подпись.",
       t_qr_title: "QR-студия",
       t_qr_desc: "Вечные офлайн QR-коды с оформлением и вставкой прямо в PDF.",
